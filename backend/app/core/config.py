@@ -1,10 +1,16 @@
+import os
 from pathlib import Path
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
-DEFAULT_DB_PATH = BACKEND_DIR / "data" / "airbnb.db"
-DEFAULT_UPLOAD_DIR = BACKEND_DIR / "uploads"
+IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+DEFAULT_DB_PATH = (
+    Path("/tmp/airbnb.db") if IS_VERCEL else (BACKEND_DIR / "data" / "airbnb.db")
+)
+DEFAULT_UPLOAD_DIR = (
+    Path("/tmp/uploads") if IS_VERCEL else (BACKEND_DIR / "uploads")
+)
 
 
 class Settings(BaseSettings):
@@ -15,7 +21,7 @@ class Settings(BaseSettings):
     DATABASE_URL: str = f"sqlite:///{DEFAULT_DB_PATH}"
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
     COOKIE_NAME: str = "airbnb_session"
-    COOKIE_SECURE: bool = False
+    COOKIE_SECURE: bool = IS_VERCEL
     COOKIE_SAMESITE: str = "lax"
     UPLOAD_DIR: str = str(DEFAULT_UPLOAD_DIR)
     MAX_UPLOAD_SIZE_MB: int = 5
