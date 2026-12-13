@@ -168,6 +168,7 @@ npm --prefix frontend run test:e2e
 - Build Command: `pip install -r requirements.txt`
 - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
 - Environment Variables:
+  - `PYTHON_VERSION=3.12.5` (matches `.python-version` so prebuilt wheels like `pydantic-core` install cleanly instead of compiling from source on Python 3.14)
   - `ENV=production`
   - `SECRET_KEY=<strong-random-32+-char-secret>`
   - `CORS_ORIGINS=https://your-frontend.vercel.app`
